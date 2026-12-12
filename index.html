@@ -1,7 +1,174 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReSyst Lab – We make embedded tech happen</title>
+  <meta name="description" content="ReSyst Lab designs ESP32 AI nodes, LoRaWAN hardware and embedded systems for IoT, edge AI and industrial products.">
+  <meta property="og:title" content="ReSyst Lab – We make embedded tech happen">
+  <meta property="og:description" content="Hardware design, firmware and edge AI for IoT and industrial products.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/esp32-ai-node-3d-top.png">
+  <meta name="theme-color" content="#0b1220">
+  <style>
+    :root{--bg:#0b1220;--bg2:#111a2e;--card:#16213a;--text:#e8edf7;--muted:#a3b0c8;--accent:#4cc9f0;--accent2:#7ee081;--max:72rem}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+    img{max-width:100%;display:block}
+    a{color:var(--accent)}
+    :focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+    .wrap{width:min(100% - 2rem,var(--max));margin-inline:auto}
+    .skip{position:absolute;left:-999px;top:0;background:var(--accent);color:#000;padding:.5rem 1rem;z-index:10}
+    .skip:focus{left:0}
+    header{position:sticky;top:0;z-index:5;background:rgba(11,18,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid #22304f}
+    header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.8rem;flex-wrap:wrap}
+    .logo{font-weight:800;letter-spacing:.06em;color:var(--text);text-decoration:none;font-size:1.2rem}
+    .logo span{color:var(--accent)}
+    nav ul{display:flex;gap:1.2rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+    nav a{color:var(--muted);text-decoration:none;font-size:.95rem}
+    nav a:hover{color:var(--text)}
+    .hero{padding:clamp(3rem,10vw,7rem) 0 3rem;background:radial-gradient(60rem 30rem at 80% 0,#1b3a66 0,transparent 60%)}
+    .hero h1{font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.1;margin:0 0 1rem}
+    .hero h1 em{font-style:normal;color:var(--accent)}
+    .hero p{max-width:40rem;color:var(--muted);font-size:1.15rem}
+    .btn{display:inline-block;background:var(--accent);color:#04101c;font-weight:700;padding:.7rem 1.4rem;border-radius:.4rem;text-decoration:none;margin-top:1rem}
+    .btn:hover{background:var(--accent2)}
+    .areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.8rem;margin-top:2.5rem}
+    .areas a{display:block;padding:1rem;background:var(--card);border:1px solid #22304f;border-radius:.5rem;color:var(--text);text-decoration:none;font-weight:700}
+    .areas a small{display:block;color:var(--muted);font-weight:400}
+    .areas a:hover{border-color:var(--accent)}
+    section{padding:clamp(2.5rem,7vw,5rem) 0}
+    h2{font-size:clamp(1.5rem,3.5vw,2.2rem);margin:0 0 .5rem;text-transform:uppercase;letter-spacing:.04em}
+    .lead{color:var(--muted);max-width:44rem;margin:0 0 2rem}
+    .feature{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;background:var(--bg2);border:1px solid #22304f;border-radius:.8rem;padding:clamp(1rem,3vw,2rem);margin-bottom:1.5rem}
+    .feature:nth-of-type(even) img{order:2}
+    .feature img{width:100%;height:18rem;object-fit:contain}
+    .feature h3{font-size:1.5rem;margin:0 0 .5rem}
+    .feature p{color:var(--muted)}
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.8rem;margin-top:1rem}
+    .gallery img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#0e1730;border-radius:.5rem;padding:.5rem}
+    .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+    .services article{background:var(--card);padding:1.4rem;border-radius:.6rem;border-top:3px solid var(--accent)}
+    .services h3{margin:0 0 .4rem}
+    .services p{margin:0;color:var(--muted)}
+    .contact{background:var(--bg2);text-align:center}
+    footer{border-top:1px solid #22304f;padding:2.5rem 0;color:var(--muted);font-size:.9rem}
+    .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:1.5rem}
+    footer h4{color:var(--text);margin:0 0 .5rem;font-size:.8rem;letter-spacing:.1em}
+    footer ul{list-style:none;margin:0;padding:0}
+    footer a{color:var(--muted);text-decoration:none}
+    footer a:hover{color:var(--text)}
+    .copy{margin-top:2rem}
+    @media (max-width:48rem){.feature{grid-template-columns:1fr}.feature:nth-of-type(even) img{order:0}.feature img{height:13rem}}
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
 <body>
-    <h1>Hello World</h1>
-    <p>Hosted with GitHub Pages.</p>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap">
+      <a class="logo" href="#top">RE<span>SYST</span> LAB</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#showcase">Technology showcase</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero" id="top">
+      <div class="wrap">
+        <h1>We make <em>tech</em> happen</h1>
+        <p>ReSyst Lab provides hardware design, firmware, edge AI and wireless platforms for high-tech IoT and industrial products.</p>
+        <a class="btn" href="#contact">Contact us</a>
+        <div class="areas">
+          <a href="#showcase">Edge AI<small>& Vision</small></a>
+          <a href="#showcase">IoT<small>& LoRaWAN</small></a>
+          <a href="#services">Industry<small>& Automation</small></a>
+          <a href="#services">Lab<small>& Measurement</small></a>
+          <a href="#services">Robotics<small>& Drones</small></a>
+        </div>
+      </div>
+    </div>
+
+    <section id="showcase">
+      <div class="wrap">
+        <h2>Technology showcase</h2>
+        <p class="lead">Selected open hardware platforms designed in our lab.</p>
+
+        <div class="feature">
+          <img src="images/esp32-ai-node-3d-top.png" alt="3D render of the ESP32 AI node, top side" loading="lazy">
+          <div>
+            <h3>ESP32 AI Node</h3>
+            <p>A compact ESP32-based node for camera and machine-learning workloads at the edge, with wireless connectivity and low-power operation.</p>
+            <div class="gallery">
+              <img src="images/esp32-ai-node-3d-bottom.png" alt="ESP32 AI node, bottom side" loading="lazy">
+              <img src="images/esp32-ai-node-3d-side.png" alt="ESP32 AI node, side view" loading="lazy">
+              <img src="images/esp32-ai-node-3d-backside.png" alt="ESP32 AI node, back side" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <div class="feature">
+          <img src="images/lorawan-dongle-3d-top.png" alt="3D render of the LoRaWAN dongle, top side" loading="lazy">
+          <div>
+            <h3>LoRaWAN Dongle</h3>
+            <p>A USB LoRaWAN dongle for long-range, low-power sensor networks, ready to plug into gateways and development hosts.</p>
+            <div class="gallery">
+              <img src="images/lorawan-dongle-3d-bottom.png" alt="LoRaWAN dongle, bottom side" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <div class="feature">
+          <img src="images/lorawan-modubus-3d-top.png" alt="3D render of the LoRaWAN ModuBus module, top side" loading="lazy">
+          <div>
+            <h3>LoRaWAN ModuBus</h3>
+            <p>A LoRaWAN module bridging Modbus industrial devices to the cloud for remote monitoring and control.</p>
+            <div class="gallery">
+              <img src="images/lorawan-modubus-3d-bottom.png" alt="LoRaWAN ModuBus module, bottom side" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <h2>Our services</h2>
+        <p class="lead">From schematic to shipped firmware.</p>
+        <div class="services">
+          <article><h3>Software & BSPs</h3><p>ESP-IDF, FreeRTOS and board support packages.</p></article>
+          <article><h3>Hardware design</h3><p>Schematics, PCB layout and bring-up for ESP32, STM32 and RF modules.</p></article>
+          <article><h3>Edge AI</h3><p>On-device inference and camera pipelines.</p></article>
+          <article><h3>IoT & wireless</h3><p>LoRaWAN, Wi-Fi and BLE connectivity.</p></article>
+          <article><h3>Product development</h3><p>Prototyping through to design for manufacture.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <h2>Contact us</h2>
+        <p class="lead" style="margin-inline:auto">Tell us about your project.</p>
+        <a class="btn" href="mailto:contact@resyst-lab.github.io">Email us</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="cols">
+        <div><h4>SERVICES</h4><ul><li><a href="#services">Software & BSPs</a></li><li><a href="#services">Hardware design</a></li><li><a href="#services">Edge AI</a></li></ul></div>
+        <div><h4>PLATFORMS</h4><ul><li><a href="#showcase">ESP32 AI Node</a></li><li><a href="#showcase">LoRaWAN Dongle</a></li><li><a href="#showcase">LoRaWAN ModuBus</a></li></ul></div>
+        <div><h4>RESYST LAB</h4><ul><li><a href="#contact">Contact</a></li><li><a href="https://github.com/resyst-lab">GitHub</a></li></ul></div>
+      </div>
+      <p class="copy">&copy; 2026 ReSyst Lab. Hosted with GitHub Pages.</p>
+    </div>
+  </footer>
 </body>
 </html>
