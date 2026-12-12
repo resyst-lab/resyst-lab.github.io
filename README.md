@@ -1,0 +1,1 @@
+alternative page for Resyst
